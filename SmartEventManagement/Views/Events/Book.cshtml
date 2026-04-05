@@ -1,0 +1,39 @@
+@model BookTicketViewModel
+@{
+    ViewData["Title"] = "Book Tickets";
+}
+
+<section class="form-shell mx-auto">
+    <span class="eyebrow text-dark">Ticket booking</span>
+    <h1 class="section-title">@Model.EventName</h1>
+    <p class="text-muted">@Model.EventDate.ToString("dddd, dd MMM yyyy 'at' hh:mm tt") | @Model.Venue</p>
+
+    <form method="post" class="row g-3 mt-1">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="EventId" type="hidden" />
+        <div class="col-12">
+            <label asp-for="SeatType" class="form-label"></label>
+            <select asp-for="SeatType" class="form-select">
+                @foreach (var seat in Model.SeatOptions.Where(s => s.Remaining > 0))
+                {
+                    <option value="@seat.SeatType">@seat.SeatType - LKR @seat.Price.ToString("N0") (@seat.Remaining left)</option>
+                }
+            </select>
+        </div>
+        <div class="col-12">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <div class="alert alert-light border mb-0">Bookings are confirmed instantly for registered members and shown in your dashboard.</div>
+        </div>
+        <div class="col-12 d-grid">
+            <button type="submit" class="btn btn-dark btn-lg rounded-pill">Confirm Booking</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

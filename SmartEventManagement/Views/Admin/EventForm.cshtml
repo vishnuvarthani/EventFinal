@@ -1,0 +1,83 @@
+@model AdminEventViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Event" : "Edit Event";
+    var actionName = Model.Id == 0 ? "CreateEvent" : "EditEvent";
+}
+
+<section class="form-shell mx-auto">
+    <span class="eyebrow text-dark">Admin event editor</span>
+    <h1 class="section-title">@(Model.Id == 0 ? "Create a new event" : "Edit event")</h1>
+
+    <form method="post" asp-action="@actionName" class="row g-3 mt-1">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="Id" type="hidden" />
+
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" asp-items="Html.GetEnumSelectList<EventCategory>()" class="form-select"></select>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="EventDate" class="form-label"></label>
+            <input asp-for="EventDate" type="datetime-local" class="form-control" value="@Model.EventDate.ToString("yyyy-MM-ddTHH:mm")" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Venue" class="form-label"></label>
+            <input asp-for="Venue" class="form-control" />
+            <span asp-validation-for="Venue" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Organizer" class="form-label"></label>
+            <input asp-for="Organizer" class="form-control" />
+            <span asp-validation-for="Organizer" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ImageUrl" class="form-label"></label>
+            <input asp-for="ImageUrl" class="form-control" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="StandardPrice" class="form-label"></label>
+            <input asp-for="StandardPrice" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="StandardCapacity" class="form-label"></label>
+            <input asp-for="StandardCapacity" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="PremiumPrice" class="form-label"></label>
+            <input asp-for="PremiumPrice" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="PremiumCapacity" class="form-label"></label>
+            <input asp-for="PremiumCapacity" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="VipPrice" class="form-label"></label>
+            <input asp-for="VipPrice" class="form-control" />
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <label asp-for="VipCapacity" class="form-label"></label>
+            <input asp-for="VipCapacity" class="form-control" />
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-dark rounded-pill px-4">Save event</button>
+            <a class="btn btn-outline-secondary rounded-pill px-4" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

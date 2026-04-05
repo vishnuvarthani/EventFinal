@@ -1,0 +1,523 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    body {
+        background: linear-gradient(180deg, #f8f5ef 0%, #f6f8fb 100%);
+    }
+
+    .home-page {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero-box,
+    .content-box,
+    .stats-box,
+    .review-spotlight,
+    .feature-card {
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-box {
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #ffffff 0%, #f3f6fb 100%);
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .content-box {
+        padding: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .section-label {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        line-height: 1.2;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        max-width: 18ch;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section-heading {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1f2937;
+    }
+
+    .hero-subtext {
+        max-width: 600px;
+        margin: 0 auto;
+        color: #6b7280;
+        font-size: 1.05rem;
+    }
+
+    .stats-box {
+        padding: 1.8rem;
+        text-align: left;
+        max-width: 320px;
+        margin: auto;
+    }
+
+    .stats-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #eef2f7;
+    }
+
+    .stats-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .stats-item small {
+        color: #6b7280;
+        font-size: 0.95rem;
+    }
+
+    .stats-item strong {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #111827;
+    }
+
+    .event-card {
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        position: relative;
+        height: 100%;
+    }
+
+    .event-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .event-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    .event-price {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #4b5563;
+    }
+
+    .carousel-image {
+        height: 460px;
+        object-fit: cover;
+        filter: brightness(0.62);
+    }
+
+    .carousel-caption-custom {
+        position: absolute;
+        left: 2.5rem;
+        bottom: 2.5rem;
+        max-width: 460px;
+        background: rgba(17, 24, 39, 0.36);
+        border-radius: 18px;
+        padding: 1.4rem 1.5rem;
+        backdrop-filter: blur(6px);
+    }
+
+    .carousel-caption-custom h3,
+    .carousel-caption-custom p {
+        color: #fff;
+    }
+
+    .feature-card {
+        padding: 1.5rem;
+        border: 1px solid #edf1f6;
+        height: 100%;
+    }
+
+    .feature-icon {
+        width: 52px;
+        height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-size: 1.35rem;
+    }
+
+    .review-spotlight {
+        padding: 1.5rem;
+        height: 100%;
+        border: 1px solid #edf1f6;
+    }
+
+    .star-line {
+        letter-spacing: 0.16em;
+        font-size: 0.92rem;
+    }
+
+    .accordion-item {
+        border: 0;
+        border-radius: 18px !important;
+        overflow: hidden;
+        margin-bottom: 0.9rem;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .accordion-button {
+        font-weight: 700;
+        background: #fff;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background: #0f172a;
+        color: #fff;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+    }
+
+    .cta-box {
+        border-radius: 24px;
+        background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%);
+    }
+
+    .modal-content {
+        border-radius: 24px;
+    }
+
+    .badge-soft {
+        display: inline-block;
+        background: #111827;
+        color: #111827;
+        border-radius: 999px;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 991.98px) {
+        .hero-box {
+            padding: 2rem 1.5rem;
+        }
+
+        .content-box {
+            padding: 1.5rem;
+        }
+
+        .carousel-image {
+            height: 320px;
+        }
+
+        .carousel-caption-custom {
+            left: 1rem;
+            right: 1rem;
+            bottom: 1rem;
+            max-width: unset;
+            padding: 1rem;
+        }
+
+        .hero-title {
+            max-width: none;
+        }
+    }
+</style>
+
+<div class="home-page">
+    <section class="hero-box">
+        <div class="row g-4 justify-content-center align-items-center text-center">
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <span class="section-label">Smart Event Management and Ticketing System</span>
+                <h1 class="hero-title">Connect community members with Sri Lanka's most vibrant cultural events.</h1>
+                <p class="hero-subtext lead mt-3">
+                    Guests can explore upcoming programs and reviews, while registered members can search events, reserve seats online, and share post-event feedback.
+                </p>
+
+                <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+                    <a class="btn btn-dark btn-lg rounded-pill px-4" asp-controller="Events" asp-action="Index">Browse Events</a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                    <a class="btn btn-outline-dark btn-lg rounded-pill px-4" asp-controller="Members" asp-action="Dashboard">Open Dashboard</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-dark btn-lg rounded-pill px-4" asp-controller="Account" asp-action="Register">Become a Member</a>
+                        <a class="btn btn-outline-secondary btn-lg rounded-pill px-4" asp-controller="Account" asp-action="Login" asp-route-role="Member">Login as Member</a>
+                        <a class="btn btn-warning btn-lg rounded-pill px-4" asp-controller="Account" asp-action="Login" asp-route-role="Admin">Login as Admin</a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="stats-box">
+                    <div class="stats-item">
+                        <small>Active members</small>
+                        <strong>@Model.MemberCount</strong>
+                    </div>
+                    <div class="stats-item">
+                        <small>Tickets booked</small>
+                        <strong>@Model.BookingCount</strong>
+                    </div>
+                    <div class="stats-item">
+                        <small>Guest inquiries</small>
+                        <strong>@Model.InquiryCount</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-warning-subtle text-dark mb-3">
+                        M
+                    </div>
+                    <h3 class="h5 fw-bold">Member Login</h3>
+                    <p class="text-muted mb-0">Registered members can sign in anytime to continue bookings, see event details, and manage reviews.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success-subtle text-success mb-3">
+                        B
+                    </div>
+                    <h3 class="h5 fw-bold">Online Booking</h3>
+                    <p class="text-muted mb-0">Reserve seats online with ticket types and pricing shown in Sri Lankan Rupees.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-danger-subtle text-danger mb-3">
+                        A
+                    </div>
+                    <h3 class="h5 fw-bold">Admin Control</h3>
+                    <p class="text-muted mb-0">Admins have a protected area for creating, editing, and deleting events while normal users cannot access it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div>
+                <span class="section-label">Upcoming events</span>
+                <h2 class="section-heading mb-0">Council highlights</h2>
+            </div>
+            <a class="btn btn-outline-dark rounded-pill px-4" asp-controller="Events" asp-action="Index">See all events</a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in Model.FeaturedEvents)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <div class="event-card">
+                        <img src="@item.ImageUrl" alt="@item.Name" />
+                        <div class="p-4 position-relative">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-warning">@item.Category</span>
+                                <span class="event-price">From LKR @item.StartingPrice.ToString("N0")</span>
+                            </div>
+
+                            <h3 class="h4 fw-bold">@item.Name</h3>
+                            <p class="text-muted mb-2">@item.EventDate.ToString("dddd, dd MMM yyyy 'at' hh:mm tt")</p>
+                            <p class="mb-0">@item.Venue</p>
+                            <a class="stretched-link" asp-controller="Events" asp-action="Details" asp-route-id="@item.Id"></a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="content-box">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="section-label">Bootstrap showcase</span>
+                <h2 class="section-heading mb-0">Featured event carousel</h2>
+            </div>
+            <span class="badge-soft">Live highlights</span>
+        </div>
+
+        <div id="featuredEventsCarousel" class="carousel slide rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @for (var i = 0; i < Model.FeaturedEvents.Count; i++)
+                {
+                    <button type="button"
+                            data-bs-target="#featuredEventsCarousel"
+                            data-bs-slide-to="@i"
+                            class="@(i == 0 ? "active" : null)"
+                            aria-current="@(i == 0 ? "true" : "false")"
+                            aria-label="Slide @(i + 1)">
+                    </button>
+                }
+            </div>
+
+            <div class="carousel-inner">
+                @for (var i = 0; i < Model.FeaturedEvents.Count; i++)
+                {
+                    var item = Model.FeaturedEvents[i];
+                    <div class="carousel-item @(i == 0 ? "active" : null)">
+                        <img src="@item.ImageUrl" class="d-block w-100 carousel-image" alt="@item.Name" />
+                        <div class="carousel-caption-custom">
+                            <span class="badge text-bg-warning mb-2">@item.Category</span>
+                            <h3 class="fw-bold">@item.Name</h3>
+                            <p class="mb-3">@item.EventDate.ToString("dd MMM yyyy") at @item.Venue</p>
+                            <a class="btn btn-light rounded-pill px-4" asp-controller="Events" asp-action="Details" asp-route-id="@item.Id">Explore Event</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredEventsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredEventsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="content-box">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="section-label">Public feedback</span>
+                <h2 class="section-heading mb-0">Recent member reviews</h2>
+            </div>
+            <a class="btn btn-outline-dark rounded-pill px-4" asp-controller="Events" asp-action="Index">View all events</a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var review in Model.RecentReviews)
+            {
+                <div class="col-lg-4">
+                    <div class="review-spotlight">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">@review.MemberName</h3>
+                                <p class="text-muted mb-0">@review.EventName</p>
+                            </div>
+                            <span class="badge text-bg-dark rounded-pill px-3 py-2">@review.Rating/5</span>
+                        </div>
+                        <p class="star-line text-warning mb-2">★★★★★</p>
+                        <p class="mb-3">@review.Comment</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">@review.SubmittedOn.ToString("dd MMM yyyy")</small>
+                            <span class="badge text-bg-light">Verified member</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="content-box">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+                <span class="section-label">How it works</span>
+                <h2 class="section-heading">Member login, reviews, and inquiry support</h2>
+
+                <div class="accordion accordion-flush mt-3" id="journeyAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#guestFlow" aria-expanded="true">
+                                Guest exploration
+                            </button>
+                        </h2>
+                        <div id="guestFlow" class="accordion-collapse collapse show" data-bs-parent="#journeyAccordion">
+                            <div class="accordion-body">
+                                Guests can browse basic event details, public reviews, and a simple availability indicator before deciding to join as members.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#memberFlow" aria-expanded="false">
+                                Registered member login
+                            </button>
+                        </h2>
+                        <div id="memberFlow" class="accordion-collapse collapse" data-bs-parent="#journeyAccordion">
+                            <div class="accordion-body">
+                                Members who already registered can sign in with their saved email and password, then continue to booking and reviews from the dashboard.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#feedbackFlow" aria-expanded="false">
+                                Reviews and inquiries
+                            </button>
+                        </h2>
+                        <div id="feedbackFlow" class="accordion-collapse collapse" data-bs-parent="#journeyAccordion">
+                            <div class="accordion-body">
+                                Seeded member reviews are visible on the home page, and guests can submit inquiries for event help, membership questions, or booking guidance.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm h-100 cta-box">
+                    <div class="card-body p-4">
+                        <span class="badge text-bg-warning mb-3">Quick action</span>
+                        <h3 class="card-title">Need booking access?</h3>
+                        <p class="card-text">Register as a member to unlock detailed event search, LKR ticket booking, and review features.</p>
+                        <button class="btn btn-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#membershipModal">
+                            See member benefits
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="modal fade" id="membershipModal" tabindex="-1" aria-labelledby="membershipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0">
+                <h2 class="modal-title fs-4" id="membershipModalLabel">Why register as a member?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Unlock detailed event search filters.</li>
+                    <li class="list-group-item">Reserve tickets by seat type and quantity.</li>
+                    <li class="list-group-item">Track bookings and leave event reviews.</li>
+                </ul>
+            </div>
+            <div class="modal-footer border-0">
+                <a class="btn btn-dark rounded-pill px-4" asp-controller="Account" asp-action="Register">Register now</a>
+            </div>
+        </div>
+    </div>
+</div>

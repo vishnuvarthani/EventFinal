@@ -1,0 +1,181 @@
+@model EventSearchViewModel
+@{
+    ViewData["Title"] = "Events";
+    var isMember = User.Identity?.IsAuthenticated == true;
+}
+
+<style>
+    body {
+        background: #f8f9fb;
+    }
+
+    .content-shell {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .eyebrow {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #6c757d;
+    }
+
+    .section-title {
+        font-weight: 800;
+        font-size: 2.2rem;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .event-card {
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: 0.25s;
+    }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+        }
+
+    .event-image {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    .price-tag {
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 50px;
+        background: #e9ecef;
+    }
+
+        .price-tag:contains("Available") {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .price-tag:contains("Full") {
+            background: #f8d7da;
+            color: #842029;
+        }
+</style>
+
+<!-- SEARCH SECTION -->
+<section class="content-shell mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <span class="eyebrow">Explore events</span>
+            <h1 class="section-title">Upcoming programs in Sri Lanka</h1>
+        </div>
+
+        @if (!isMember)
+        {
+        <a class="btn btn-dark rounded-pill px-4" asp-controller="Account" asp-action="Register">
+            Register to book
+        </a>
+        }
+    </div>
+
+    <form method="get" class="row g-3 mt-3">
+        <div class="col-md-3">
+            <input asp-for="Keyword" class="form-control" placeholder="Keyword" />
+        </div>
+
+        <div class="col-md-2">
+            <select asp-for="Category" asp-items="Html.GetEnumSelectList<EventCategory>()" class="form-select">
+                <option value="">All categories</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="Date" class="form-control" type="date" />
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="Location" class="form-control" placeholder="City or venue" />
+        </div>
+
+        <div class="col-md-2">
+            <input asp-for="MaxPrice" class="form-control" placeholder="Max price (LKR)" />
+        </div>
+
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-dark">Search</button>
+        </div>
+
+        <div class="col-md-2">
+            <a class="btn btn-outline-secondary w-100" asp-action="Index">Reset</a>
+        </div>
+    </form>
+</section>
+
+<!-- EVENTS LIST -->
+<div class="row g-4">
+    @foreach (var item in Model.Events)
+    {
+    <div class="col-md-6 col-lg-6">
+        <div class="event-card h-100">
+
+            <img src="@item.ImageUrl" class="event-image" />
+
+            <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge text-bg-warning">@item.Category</span>
+
+                    <span class="price-tag">
+                        @(item.IsAvailable ? "Available" : "Full")
+                    </span>
+                </div>
+
+                <h4 class="fw-bold">@item.Name</h4>
+
+                <p class="text-muted mb-1">
+                    @item.EventDate.ToString("dddd, dd MMM yyyy 'at' hh:mm tt")
+                </p>
+
+                <p class="mb-2">@item.Venue</p>
+
+                @if (isMember)
+                    {
+                <p class="text-muted">
+                    From LKR @item.StartingPrice.ToString("N0")
+                </p>
+                    }
+                    else
+                    {
+                <p class="text-muted">
+                    Register to see ticket details
+                </p>
+                    }
+
+                <div class="d-flex gap-2 mt-3">
+                    <a class="btn btn-outline-dark rounded-pill px-4"
+                       asp-action="Details"
+                       asp-route-id="@item.Id">
+                        View
+                    </a>
+
+                    @if (isMember)
+                        {
+                    <a class="btn btn-dark rounded-pill px-4"
+                       asp-action="Book"
+                       asp-route-id="@item.Id">
+                        Book
+                    </a>
+                        }
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

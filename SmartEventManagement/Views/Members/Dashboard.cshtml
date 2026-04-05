@@ -1,0 +1,116 @@
+@model MemberDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="content-shell mb-4">
+    <span class="eyebrow text-dark">Member dashboard</span>
+    <h1 class="section-title">Welcome back, @Model.Member.FullName</h1>
+    <p class="text-muted">Preferences: @(Model.Member.Preferences.Any() ? string.Join(", ", Model.Member.Preferences) : "No preferences selected yet")</p>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <span class="badge text-bg-success mb-2">Bookings</span>
+                <h2 class="display-6 mb-1">@Model.Bookings.Count</h2>
+                <p class="mb-0 text-muted">Confirmed reservations in your account.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <span class="badge text-bg-primary mb-2">Reviews</span>
+                <h2 class="display-6 mb-1">@Model.Reviews.Count</h2>
+                <p class="mb-0 text-muted">Published feedback entries.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <span class="badge text-bg-warning mb-2">Recommendations</span>
+                <h2 class="display-6 mb-1">@Model.RecommendedEvents.Count</h2>
+                <p class="mb-0 text-muted">Suggested events based on your interests.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="content-shell h-100">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="section-title mb-0">My bookings</h2>
+                <a class="btn btn-sm btn-outline-dark rounded-pill px-3" asp-controller="Events" asp-action="Index">Book another event</a>
+            </div>
+            @if (Model.Bookings.Any())
+            {
+                @foreach (var booking in Model.Bookings)
+                {
+                    <div class="review-card mb-3">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <strong>@booking.EventName</strong>
+                            <span>@booking.BookedOn.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <p class="mb-1">@booking.SeatType | @booking.Quantity ticket(s)</p>
+                        <p class="mb-2">Total paid: LKR @booking.TotalPrice.ToString("N0")</p>
+                        <a class="btn btn-sm btn-outline-dark rounded-pill px-3" asp-action="Review" asp-route-eventId="@booking.EventId">Leave a review</a>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted mb-0">You have not booked any tickets yet.</p>
+            }
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="content-shell mb-4">
+            <h2 class="section-title">Recommended for you</h2>
+            @if (Model.RecommendedEvents.Any())
+            {
+                <div class="list-group list-group-flush">
+                    @foreach (var item in Model.RecommendedEvents)
+                    {
+                        <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" asp-controller="Events" asp-action="Details" asp-route-id="@item.Id">
+                            <div>
+                                <strong>@item.Name</strong>
+                                <p class="mb-0 text-muted">@item.Category | @item.EventDate.ToString("dd MMM")</p>
+                            </div>
+                            <span class="badge text-bg-light">Open</span>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border mb-0">No recommendation matches yet. Add more preferences as your profile grows.</div>
+            }
+        </section>
+
+        <section class="content-shell">
+            <h2 class="section-title">My reviews</h2>
+            @if (Model.Reviews.Any())
+            {
+                @foreach (var review in Model.Reviews)
+                {
+                    <div class="review-card mb-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <p class="mb-1"><strong>@review.Rating/5</strong> on @review.SubmittedOn.ToString("dd MMM yyyy")</p>
+                            <span class="badge text-bg-dark">Published</span>
+                        </div>
+                        <p class="mb-0">@review.Comment</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted mb-0">You have not submitted any reviews yet.</p>
+            }
+        </section>
+    </div>
+</div>

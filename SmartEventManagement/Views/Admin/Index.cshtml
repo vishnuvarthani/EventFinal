@@ -1,0 +1,113 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<section class="content-shell mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <span class="eyebrow text-dark">Admin panel</span>
+            <h1 class="section-title">Event and member administration</h1>
+            <p class="text-muted mb-0">Only authenticated admins can access this page.</p>
+        </div>
+        <a class="btn btn-dark rounded-pill px-4" asp-action="CreateEvent">Create new event</a>
+    </div>
+</section>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body"><span class="badge text-bg-dark mb-2">Events</span><h2 class="display-6">@Model.Events.Count</h2></div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body"><span class="badge text-bg-primary mb-2">Members</span><h2 class="display-6">@Model.Members.Count(m => m.Role == "Member")</h2></div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body"><span class="badge text-bg-warning mb-2">Inquiries</span><h2 class="display-6">@Model.Inquiries.Count</h2></div></div>
+    </div>
+</div>
+
+<section class="content-shell mb-4">
+    <h2 class="section-title mb-3">Manage events</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Category</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Events)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.EventDate.ToString("dd MMM yyyy hh:mm tt")</td>
+                        <td>@item.Venue</td>
+                        <td>@item.Category</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-dark rounded-pill px-3" asp-action="EditEvent" asp-route-id="@item.Id">Edit</a>
+                            <form method="post" asp-action="DeleteEvent" asp-route-id="@item.Id" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <section class="content-shell h-100">
+            <h2 class="section-title mb-3">Member details</h2>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in Model.Members)
+                        {
+                            <tr>
+                                <td>@member.FullName</td>
+                                <td>@member.Email</td>
+                                <td>@member.Role</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="content-shell h-100">
+            <h2 class="section-title mb-3">Guest inquiries</h2>
+            @if (Model.Inquiries.Any())
+            {
+                @foreach (var inquiry in Model.Inquiries.Take(6))
+                {
+                    <div class="review-card mb-3">
+                        <div class="d-flex justify-content-between gap-2">
+                            <strong>@inquiry.Subject</strong>
+                            <span>@inquiry.SubmittedOn.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <p class="mb-1 text-muted">@inquiry.Name | @inquiry.Email</p>
+                        <p class="mb-0">@inquiry.Message</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted mb-0">No inquiries yet.</p>
+            }
+        </section>
+    </div>
+</div>

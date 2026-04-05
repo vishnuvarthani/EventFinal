@@ -1,0 +1,111 @@
+@model CommunityEvent
+@{
+    ViewData["Title"] = "Event Details";
+    var isMember = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="content-shell">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="detail-image" />
+        </div>
+        <div class="col-lg-5">
+            <span class="eyebrow text-dark">@Model.Category</span>
+            <h1 class="section-title">@Model.Name</h1>
+            <p class="text-muted">@Model.EventDate.ToString("dddd, dd MMM yyyy 'at' hh:mm tt")</p>
+            <p class="fw-semibold">@Model.Venue</p>
+
+            @if (isMember)
+            {
+                <p>@Model.Description</p>
+                <p class="text-muted">Organized by @Model.Organizer</p>
+                <div class="info-panel">
+                    <h3>Ticket options</h3>
+                    @foreach (var seat in Model.SeatOptions)
+                    {
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>@seat.SeatType</span>
+                            <span>LKR @seat.Price.ToString("N0") | @seat.Remaining seats left</span>
+                        </div>
+                    }
+                </div>
+                <a class="btn btn-dark rounded-pill px-4 mt-3" asp-action="Book" asp-route-id="@Model.Id">Reserve tickets</a>
+            }
+            else
+            {
+                <p>Guests can view the public overview and availability status. Register as a member to see seat-level pricing and reserve tickets online.</p>
+                <div class="info-panel">
+                    <h3>Availability</h3>
+                    <p class="mb-0">Status: <strong>@(Model.IsAvailable ? "Available" : "Full")</strong></p>
+                </div>
+                <a class="btn btn-dark rounded-pill px-4 mt-3" asp-controller="Account" asp-action="Register">Register to book</a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="content-shell mt-4">
+    <ul class="nav nav-pills mb-4 detail-pills" id="eventDetailTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview-pane" type="button" role="tab" aria-selected="true">Overview</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="reviews-tab" data-bs-toggle="pill" data-bs-target="#reviews-pane" type="button" role="tab" aria-selected="false">Reviews</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="eventDetailTabsContent">
+        <div class="tab-pane fade show active" id="overview-pane" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h3 class="h4">Event snapshot</h3>
+                            <div class="list-group list-group-flush mt-3">
+                                <div class="list-group-item d-flex justify-content-between"><span>Date</span><strong>@Model.EventDate.ToString("dd MMM yyyy")</strong></div>
+                                <div class="list-group-item d-flex justify-content-between"><span>Venue</span><strong>@Model.Venue</strong></div>
+                                <div class="list-group-item d-flex justify-content-between"><span>Status</span><strong>@(Model.IsAvailable ? "Available" : "Full")</strong></div>
+                                <div class="list-group-item d-flex justify-content-between"><span>Starting price</span><strong>LKR @Model.StartingPrice.ToString("N0")</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="alert alert-warning border-0 mb-0">
+                        <strong>Access note:</strong> Guests can explore summary information here, while members unlock detailed seat inventory and booking actions.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="reviews-pane" role="tabpanel" aria-labelledby="reviews-tab" tabindex="0">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="section-title mb-0">Member reviews</h2>
+                <span class="text-muted">@Model.Reviews.Count review(s)</span>
+            </div>
+
+            @if (Model.Reviews.Any())
+            {
+                <div class="row g-3">
+                    @foreach (var review in Model.Reviews.OrderByDescending(r => r.SubmittedOn))
+                    {
+                        <div class="col-md-6">
+                            <div class="review-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <strong>@review.MemberName</strong>
+                                    <span class="badge text-bg-dark">@review.Rating/5</span>
+                                </div>
+                                <p class="mb-1 text-muted">@review.SubmittedOn.ToString("dd MMM yyyy")</p>
+                                <p class="mb-0">@review.Comment</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">No reviews yet.</p>
+            }
+        </div>
+    </div>
+</section>

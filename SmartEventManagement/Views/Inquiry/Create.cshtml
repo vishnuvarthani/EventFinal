@@ -1,0 +1,60 @@
+@model GuestInquiryViewModel
+@{
+    ViewData["Title"] = "Guest Inquiry";
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="form-shell h-100">
+            <span class="eyebrow text-dark">Contact the council</span>
+            <h1 class="section-title">Send an inquiry</h1>
+            <p class="text-muted">Ask about membership, ticket availability, event schedules, or support for upcoming events across Sri Lanka.</p>
+
+            <form method="post" class="row g-3 mt-1">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Your name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="your@email.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Subject" class="form-label"></label>
+                    <input asp-for="Subject" class="form-control" placeholder="Membership, event schedule, booking help..." />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Message" class="form-label"></label>
+                    <textarea asp-for="Message" rows="5" class="form-control" placeholder="Write your question here"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-dark btn-lg rounded-pill">Submit Inquiry</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="content-shell h-100">
+            <span class="eyebrow text-dark">Inquiry help</span>
+            <h2 class="section-title">What can you ask?</h2>
+            <div class="list-group list-group-flush mt-3">
+                <div class="list-group-item px-0">Ticket availability for concerts, theatre, and festivals</div>
+                <div class="list-group-item px-0">How to become a registered member</div>
+                <div class="list-group-item px-0">Event venue details in Colombo, Kandy, Galle, and Jaffna</div>
+                <div class="list-group-item px-0">General support with booking and reviews</div>
+            </div>
+            <div class="alert alert-warning border-0 mt-4 mb-0">
+                After you submit the form, the inquiry is saved in the system and the page will confirm submission.
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

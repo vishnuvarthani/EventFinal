@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smart Event Management</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SmartEventManagement.styles.css" asp-append-version="true" />
+
+    <style>-
+        .council-footer {
+            background: linear-gradient(90deg, #0f3d2e, #14532d);
+            font-size: 14px;
+        }
+
+            .council-footer span {
+                opacity: 0.95;
+            }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark council-nav">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">Metro Cultural Council</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse justify-content-between">
+                    <ul class="navbar-nav gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Events" asp-action="Index">Events</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="About">About</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Inquiry" asp-action="Create">Guest Inquiry</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Admin</a></li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item"><span class="nav-link disabled">Admin: @User.Identity.Name</span></li>
+                            }
+                            else
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Members" asp-action="Dashboard">My Dashboard</a></li>
+                                <li class="nav-item"><span class="nav-link disabled">Hello, @User.Identity.Name</span></li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-light rounded-pill px-3" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login" asp-route-role="Member">Member Login</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login" asp-route-role="Admin">Admin Login</a></li>
+                            <li class="nav-item"><a class="btn btn-sm btn-light rounded-pill px-3" asp-controller="Account" asp-action="Register">Join as Member</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-4 flex-grow-1">
+        @if (TempData["SuccessMessage"] is string success)
+        {
+            <div class="alert alert-success border-0 shadow-sm">@success</div>
+        }
+
+        @if (TempData["ErrorMessage"] is string error)
+        {
+            <div class="alert alert-danger border-0 shadow-sm">@error</div>
+        }
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer council-footer text-light mt-auto">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-2 py-2">
+                <span>&copy; 2026 Metropolitan Cultural Council</span>
+                <span>Built with ASP.NET Core MVC, SQL Server persistence, and role-based access.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
